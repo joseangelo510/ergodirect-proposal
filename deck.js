@@ -37,7 +37,7 @@ slides.forEach((s, i) => {
   if (f === undefined) return;
   const b = document.createElement('div');
   b.className = 'brand'; b.setAttribute('aria-label', 'ErgoDirect');
-  b.innerHTML = '<i></i><span>Ergo<b>Direct</b></span>';
+  b.innerHTML = `<img src="assets/ergodirect-logo${s.classList.contains('dark') ? '-white' : ''}.png" alt="ErgoDirect" width="347" height="80">`;
   s.appendChild(b);
   const fo = document.createElement('div');
   fo.className = 'folio';

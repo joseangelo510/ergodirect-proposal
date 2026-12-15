@@ -581,3 +581,9 @@ svg.split path { fill:none; stroke:var(--blue); stroke-width:2.5; }
 #rotate b { font-weight:500; color:var(--orange2); }
 @media (orientation:portrait) and (max-width:720px) { #rotate { display:block; } }
 html.clean #rotate, body.clean #rotate { display:none !important; }
+
+/* fifth pass: ErgoDirect's own logo file in place of the typeset name (their colours on light slides, one-colour white on dark ones) */
+.brand { gap:0; top:70px; }
+.brand img { display:block; height:46px; width:auto; }
+.wm img.lg { display:block; height:54px; width:auto; }
+.wm .tg { margin-left:8px; }
