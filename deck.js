@@ -238,12 +238,13 @@ function edgeFrame(now) {
     }
     x.stroke();
     x.font = '500 12px "IBM Plex Mono", monospace'; x.fillStyle = lab; x.textAlign = s.right ? 'right' : 'left';
-    for (let inch = 12; inch < 72; inch += 12) x.fillText(inch + '″', o + d * 30, 1080 - inch * 15 + 4);
     // the marker eases to a new desk height, holds, then moves again
     let u = (time - s.at) / s.dur;
     if (u >= 1 + s.hold / s.dur) { s.from = s.to; s.to = 22 + Math.round(edgeR() * 26); s.at = time; u = 0; }
     u = Math.max(0, Math.min(1, u));
     const e = still ? 1 : u * u * (3 - 2 * u), val = s.from + (s.to - s.from) * e, y = 1080 - val * 15;
+    x.fillStyle = lab;
+    for (let inch = 12; inch < 72; inch += 12) { const ty = 1080 - inch * 15 + 4; if (Math.abs(ty - (y - 9)) < 17) continue; x.fillText(inch + '″', o + d * 30, ty); }
     x.strokeStyle = x.fillStyle = '#FF5E1F'; x.lineWidth = 2.2;
     x.beginPath(); x.moveTo(o + d * 4, y); x.lineTo(o + d * 40, y); x.stroke();
     x.beginPath(); x.moveTo(o + d * 4, y); x.lineTo(o - d * 5, y - 6); x.lineTo(o - d * 5, y + 6); x.closePath(); x.fill();

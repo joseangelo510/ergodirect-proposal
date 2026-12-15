@@ -574,3 +574,10 @@ svg.split path { fill:none; stroke:var(--blue); stroke-width:2.5; }
 #loop .bar .p { font-size:19px; white-space:nowrap; }
 .four .im.vid { display:block; position:relative; background:#0A2A3D; }
 .four .im.vid video { position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); height:100%; width:auto; aspect-ratio:9/16; object-fit:cover; }
+
+/* fourth pass: phone note, as in the METech example. Shown only on an upright phone, just above the slide. */
+#rotate { display:none; position:fixed; left:0; right:0; bottom:calc(50% + 28.125vw + 20px); z-index:19; padding:0 28px; text-align:center; pointer-events:none;
+  font:500 11px/1.7 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#8FB4C8; }
+#rotate b { font-weight:500; color:var(--orange2); }
+@media (orientation:portrait) and (max-width:720px) { #rotate { display:block; } }
+html.clean #rotate, body.clean #rotate { display:none !important; }
